@@ -7,6 +7,7 @@ import { CartContextValue, CartResponse } from "./types";
 const defaultContextValue: CartContextValue = {
   cart: null,
   setCartItems: () => {},
+  refreshCart: async () => {},
   numOfCartItems: 0,
   cartId: "",
   setNumOfCartItems: () => {},
@@ -50,6 +51,7 @@ export default function CartContextProvider({
       value={{
         cart,
         setCartItems,
+        refreshCart: getData,
         numOfCartItems,
         cartId,
         setNumOfCartItems,

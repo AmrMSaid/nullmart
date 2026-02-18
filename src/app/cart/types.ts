@@ -29,6 +29,7 @@ export interface CartItem {
 export type CartContextValue = {
   cart: CartResponse | null;
   setCartItems: Dispatch<SetStateAction<CartResponse | null>>;
+  refreshCart: () => Promise<void>;
   numOfCartItems: number;
   cartId: string;
   setNumOfCartItems: Dispatch<SetStateAction<number>>;
