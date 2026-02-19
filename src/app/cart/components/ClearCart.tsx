@@ -17,7 +17,7 @@ export default function ClearCart() {
       if (response.message == "success") {
         setCartItems(null);
       }
-      setNumOfCartItems(response.numOfCartItems);
+      setNumOfCartItems(response.numOfCartItems ?? 0);
       toast("Cart cleared", { icon: <ShoppingCart /> });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);

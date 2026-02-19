@@ -16,9 +16,11 @@ import Link from "next/link";
 import Heading from "@/components/Heading";
 
 export default function Cart() {
-  const { cart, numOfCartItems } = useCart();
+  const { cart } = useCart();
+  const itemCount = cart?.numOfCartItems ?? cart?.data?.products?.length ?? 0;
+  const isEmpty = itemCount === 0;
 
-  if (!cart) {
+  if (isEmpty) {
     return (
       <section className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-12">
         <Heading title={"Cart"} />
@@ -43,7 +45,7 @@ export default function Cart() {
   }
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10">
-      <Heading title={`Cart (${numOfCartItems})`} />
+      <Heading title={`Cart (${itemCount})`} />
       <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <CartCard />
         <aside className="space-y-4">
