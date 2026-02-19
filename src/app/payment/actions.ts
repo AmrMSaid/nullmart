@@ -35,7 +35,6 @@ export async function visaOrder(
   shippingAddress: ShippingAddress,
 ) {
   const session = await getServerSession(authOptions);
-  //https://ecommerce.routemisr.com/api/v1/orders/checkout-session/66c91634ed0dc0016c217bb3?url=http://localhost:3000
   const response = await fetch(
     `${process.env.API_URL}/orders/checkout-session/${cartId}?url=${process.env.NEXTAUTH_URL}`,
     {

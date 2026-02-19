@@ -26,8 +26,7 @@ export default function AddToCart({ productId }: { productId: string }) {
         toast("Added to cart", { icon: <ShoppingCart color="green" /> });
       }
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      toast.error(message || "Error, try again");
+      toast.error("Something went wrong, try again");
     } finally {
       setIsLoading(false);
     }

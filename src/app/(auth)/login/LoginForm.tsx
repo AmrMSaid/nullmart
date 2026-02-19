@@ -50,7 +50,7 @@ export default function LoginForm() {
         callbackUrl: redirectUrl || "/products",
       });
     } else {
-      toast.error(res?.error! || "Error, try again");
+      toast.error(res?.error! || "Login failed, try again");
     }
     setIsLoading(false);
   }

@@ -13,10 +13,9 @@ export default function SignOut() {
       await signOut({ redirect: false });
       router.push("/");
       router.refresh();
-      toast.success("Signed out");
+      toast("Signed out", { icon: <LogOut /> });
     } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      toast.error(message || "Sign out failed");
+      toast.error("Sign out failed, try again");
     }
   };
 

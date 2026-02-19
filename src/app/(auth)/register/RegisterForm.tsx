@@ -47,7 +47,7 @@ export default function RegisterForm() {
       toast.success("Account created");
       router.push(redirectUrl ?? "/login");
     } else {
-      toast.error(result?.message || "Error, try again");
+      toast.error("Signup failed, try again");
     }
     setIsLoading(false);
   }
